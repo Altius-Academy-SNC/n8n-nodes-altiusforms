@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Published from GitHub Actions with npm provenance (required by n8n for verified community nodes). No change to the nodes.
+
 ## 0.1.0
 
 - AltiusForms Trigger: New Answer and Form Version Published; registers its address on the form at activation (webhook v2, random secret) and removes it at deactivation; checks `X-AltiusForms-Signature` and refuses calls older than 5 minutes; files as binary data, base64 or address; one item per row of a repeatable section.
