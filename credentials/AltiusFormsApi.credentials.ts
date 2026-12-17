@@ -66,7 +66,7 @@ export class AltiusFormsApi implements ICredentialType {
 					key: 'can_read_answers',
 					value: false,
 					message:
-						'The key works, but this instance does not have the Connected plan: answers, PDFs, files and the trigger are not available.',
+						'The key works, but this instance does not have the Connecté plan: answers, PDFs, files and the trigger are not available.',
 				},
 			},
 		],

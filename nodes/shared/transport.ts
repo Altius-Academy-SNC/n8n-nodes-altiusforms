@@ -72,7 +72,7 @@ export function apiError(node: INode, statusCode: number, rawBody: unknown): Nod
 	let message: string;
 	let description = detail;
 	if (code === 'licence_connecte_requise') {
-		message = 'Your AltiusForms instance needs the Connected plan for this';
+		message = 'Your AltiusForms instance needs the Connecté plan for this';
 		const page = isObject(body) && typeof body.offre === 'string' ? body.offre : '';
 		description = [detail, page ? `Plans: ${page}` : ''].filter(Boolean).join(' ');
 	} else if (statusCode === 401) {

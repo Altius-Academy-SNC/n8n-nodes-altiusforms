@@ -1,8 +1,13 @@
 # Changelog
 
+## 0.1.3
+
+- README with screenshots, and the same guide in French, German and Italian (README.fr.md, README.de.md, README.it.md), with a language bar.
+- Messages name the plan by its name, Connecté.
+
 ## 0.1.2
 
-- README and messages in English only, as n8n asks for verified community nodes; the plan is named "Connected plan".
+- README and messages in English only, as n8n asks for verified community nodes; the plan keeps its name, Connecté.
 
 ## 0.1.1
 

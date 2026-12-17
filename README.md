@@ -1,21 +1,32 @@
+<p align="center">
+  <b>English</b> ·
+  <a href="https://github.com/Altius-Academy-SNC/n8n-nodes-altiusforms/blob/main/README.fr.md">Français</a> ·
+  <a href="https://github.com/Altius-Academy-SNC/n8n-nodes-altiusforms/blob/main/README.de.md">Deutsch</a> ·
+  <a href="https://github.com/Altius-Academy-SNC/n8n-nodes-altiusforms/blob/main/README.it.md">Italiano</a>
+</p>
+
 # n8n-nodes-altiusforms
 
 [n8n](https://n8n.io) nodes for [AltiusForms](https://altiusforms.com): send every form answer to your other software (accounting, spreadsheets, e-mail, CRM…) without a developer.
 
+![An expense report sent to Google Sheets, one row per expense](https://raw.githubusercontent.com/Altius-Academy-SNC/n8n-nodes-altiusforms/main/docs/images/workflow-google-sheets.png)
+
 ## Requirements
 
-- The **Connected plan** on your AltiusForms instance. Without it the key still works, but it cannot read answers, PDFs or files, and the trigger cannot register.
+- The **Connecté plan** on your AltiusForms instance. Without it the key still works, but it cannot read answers, PDFs or files, and the trigger cannot register.
 - An **integration key**, created by an administrator of the instance in *API and integration → Integration keys*:
   - scope **Manage the integration** for the trigger (it registers and removes its address on the form); **Read only** is enough to read forms and answers;
   - tick **Internal forms too** for forms limited to signed-in people or groups;
   - the key acts for the person who created it: it sees the forms that person manages.
 - For the trigger, an **n8n instance reachable from the internet**: n8n Cloud, or self-hosted n8n with a public https address (`WEBHOOK_URL`). AltiusForms never calls a local or private address.
 
+![Integration keys in AltiusForms](https://raw.githubusercontent.com/Altius-Academy-SNC/n8n-nodes-altiusforms/main/docs/images/integration-keys-en.png)
+
 ## Installation
 
-In n8n: *Settings → Community nodes → Install*, package name `n8n-nodes-altiusforms`, then *Install*. The **AltiusForms** and **AltiusForms Trigger** nodes appear in the nodes panel.
+In n8n: *Settings → Community nodes → Install*, package name `n8n-nodes-altiusforms`, then *Install*. The **AltiusForms** and **AltiusForms Trigger** nodes appear in the nodes panel. See the [n8n community nodes installation guide](https://docs.n8n.io/integrations/community-nodes/installation/).
 
-See the [n8n community nodes installation guide](https://docs.n8n.io/integrations/community-nodes/installation/).
+<p align="center"><img src="https://raw.githubusercontent.com/Altius-Academy-SNC/n8n-nodes-altiusforms/main/docs/images/nodes-panel.png" alt="The AltiusForms triggers and actions in the n8n nodes panel" width="380"></p>
 
 ## Credentials
 
@@ -26,11 +37,13 @@ Create an **AltiusForms API** credential:
 | Instance URL | the address of your instance, e.g. `https://name.altiusforms.com` |
 | Integration Key | the `afi_…` key (shown only once, when it is created) |
 
-The credential test calls `GET /api/v1/integration/`. If it answers that the Connected plan is missing, the key is valid but the instance does not have the plan.
+The credential test calls `GET /api/v1/integration/`. If it answers that the Connecté plan is missing, the key is valid but the instance does not have the plan.
 
 ## AltiusForms Trigger
 
 Starts the workflow on each finished answer.
+
+<p align="center"><img src="https://raw.githubusercontent.com/Altius-Academy-SNC/n8n-nodes-altiusforms/main/docs/images/trigger-node.png" alt="The AltiusForms Trigger settings" width="480"></p>
 
 - **Form**: picked from the list, by its public address or by its token.
 - **Events**: *New Answer* (a finished answer) and *Form Version Published* (a new version of the form was published: questions added, removed or changed — useful to keep a mapping up to date).
@@ -73,22 +86,31 @@ Output (*New Answer*):
 
 **Prefilled Link → Create** returns a personal link to the form with some answers already filled in, and optionally locked. It needs an AltiusForms version that has the `…/prefill/` address; on an older instance the node says that the instance must be updated. Body sent: `{"data": {…}, "email", "expires_at", "single_use", "locked"}`.
 
+*Answer → Get Many*, split by the `expenses` section: one item per expense, with the rest of the answer in `data`.
+
+<p align="center"><img src="https://raw.githubusercontent.com/Altius-Academy-SNC/n8n-nodes-altiusforms/main/docs/images/answers-output.png" alt="Answers read by the AltiusForms node, one item per expense" width="520"></p>
+
 ## Example workflows
+
+**AltiusForms → e-mail with the PDF**
+
+![New answer, its PDF, sent by e-mail](https://raw.githubusercontent.com/Altius-Academy-SNC/n8n-nodes-altiusforms/main/docs/images/workflow-pdf-email.png)
+
+1. *AltiusForms Trigger*: *New Answer*.
+2. *AltiusForms*: *Answer → Get PDF*, Form = the same form, Answer ID = `{{ $json.submission.id }}`.
+3. *Send Email* (or Gmail, Outlook): attachment `data`.
+
+<p align="center"><img src="https://raw.githubusercontent.com/Altius-Academy-SNC/n8n-nodes-altiusforms/main/docs/images/action-node.png" alt="Answer → Get PDF" width="480"></p>
+
+**AltiusForms → Google Sheets (one row per expense)**
+1. *AltiusForms Trigger*: form "Expense report", *Split Into Items By*: `expenses`, *File Contents*: *Address Only*.
+2. *Google Sheets → Append Row*: columns `Date` = `{{ $json.row.date }}`, `Amount` = `{{ $json.row.amount }}`, `Employee` = `{{ $json.data.employee }}`, `Answer` = `{{ $json.submission.id }}`.
 
 **AltiusForms → bexio (one contact per request)**
 1. *AltiusForms Trigger*: form "Quote request", event *New Answer*, *File Contents*: *Address Only*.
 2. *HTTP Request*: `POST https://api.bexio.com/2.0/contact`, *Header Auth* credential `Authorization: Bearer <bexio token>`, JSON body:
    `{"contact_type_id": 2, "name_1": "{{ $json.data.last_name }}", "name_2": "{{ $json.data.first_name }}", "mail": "{{ $json.data.email }}", "user_id": 1, "owner_id": 1}`
    (the required fields are those of the bexio API documentation).
-
-**AltiusForms → Google Sheets (one row per expense)**
-1. *AltiusForms Trigger*: form "Expense report", *Split Into Items By*: `expenses`, *File Contents*: *Address Only*.
-2. *Google Sheets → Append Row*: columns `Date` = `{{ $json.row.date }}`, `Amount` = `{{ $json.row.amount }}`, `Employee` = `{{ $json.data.employee }}`, `Answer` = `{{ $json.submission.id }}`.
-
-**AltiusForms → e-mail with the PDF**
-1. *AltiusForms Trigger*: *New Answer*.
-2. *AltiusForms*: *Answer → Get PDF*, Form = the same form, Answer ID = `{{ $json.submission.id }}`.
-3. *Send Email* (or Gmail, Outlook): attachment `data`.
 
 **Catch up on missed answers**: *Schedule Trigger* every night → *AltiusForms: Answer → Get Many*, filter *Submitted After* = `{{ $now.minus(1, 'day') }}`.
 
@@ -111,7 +133,7 @@ npm run lint
 npm test        # build, then node:test on dist/ (signature vectors made by the instance)
 ```
 
-Releases go through `npm run release` and `.github/workflows/publish.yml`: n8n only verifies community nodes published from GitHub Actions with npm provenance.
+Releases: raise the version in `package.json`, add a line to `CHANGELOG.md`, push a tag `x.y.z`. The GitHub workflow `.github/workflows/publish.yml` then publishes to npm with provenance, which n8n requires for verified community nodes.
 
 ## License
 

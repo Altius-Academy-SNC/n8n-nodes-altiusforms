@@ -83,7 +83,7 @@ export class AltiusFormsTrigger implements INodeType {
 		properties: [
 			{
 				displayName:
-					'Needs the Connected plan, a key with the "Manage the integration" scope, and an n8n the instance can reach on the internet',
+					'Needs the Connecté plan, a key with the "Manage the integration" scope, and an n8n the instance can reach on the internet',
 				name: 'requirementsNotice',
 				type: 'notice',
 				default: '',
@@ -197,7 +197,7 @@ export class AltiusFormsTrigger implements INodeType {
 					}
 					throw new NodeOperationError(
 						this.getNode(),
-						'The instance set the webhook in its old format (v1): the Connected plan is needed',
+						'The instance set the webhook in its old format (v1): the Connecté plan is needed',
 					);
 				}
 				staticData.webhookUrl = url;
