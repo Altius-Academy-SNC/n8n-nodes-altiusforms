@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-altiusforms.altiusFormsTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Productivity", "Data & Storage"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://www.npmjs.com/package/n8n-nodes-altiusforms#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://www.npmjs.com/package/n8n-nodes-altiusforms"
+			}
+		]
+	}
+}
