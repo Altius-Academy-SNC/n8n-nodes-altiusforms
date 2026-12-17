@@ -72,7 +72,7 @@ export function apiError(node: INode, statusCode: number, rawBody: unknown): Nod
 	let message: string;
 	let description = detail;
 	if (code === 'licence_connecte_requise') {
-		message = 'Your AltiusForms instance needs the « Connecté » plan for this';
+		message = 'Your AltiusForms instance needs the Connected plan for this';
 		const page = isObject(body) && typeof body.offre === 'string' ? body.offre : '';
 		description = [detail, page ? `Plans: ${page}` : ''].filter(Boolean).join(' ');
 	} else if (statusCode === 401) {
@@ -81,7 +81,7 @@ export function apiError(node: INode, statusCode: number, rawBody: unknown): Nod
 		message = 'This integration key may not do this';
 		description =
 			detail ??
-			'Registering a webhook needs a key with the « Manage the integration » scope, created by a person who manages the form.';
+			'Registering a webhook needs a key with the "Manage the integration" scope, created by a person who manages the form.';
 	} else if (statusCode === 404 && detail === undefined) {
 		// Not an answer of the API (which always says « detail »): the address
 		// itself is unknown, on an instance older than this feature.

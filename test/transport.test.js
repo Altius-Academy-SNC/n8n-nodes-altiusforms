@@ -51,7 +51,7 @@ test('apiError: messages a person can act on', () => {
 		code: 'licence_connecte_requise',
 		offre: 'https://altiusforms.com/fr/tarifs/',
 	});
-	assert.match(e.message, /Connecté/);
+	assert.match(e.message, /Connected plan/);
 	assert.match(e.description, /tarifs/);
 	assert.equal(e.httpCode, '403');
 
@@ -140,7 +140,7 @@ test('an error of the instance becomes a NodeApiError', async () => {
 	const ctx = executeContext({}, api);
 	await assert.rejects(getAnswers.call(ctx, TOKEN, { files: 'url' }), (error) => {
 		assert.equal(error.constructor.name, 'NodeApiError');
-		assert.match(error.message, /Connecté/);
+		assert.match(error.message, /Connected plan/);
 		return true;
 	});
 });

@@ -121,7 +121,7 @@ test('deactivation: a form already gone is fine, another error is reported', asy
 	assert.equal(staticData.secret, 's');
 });
 
-test('activation without the « Connecté » plan or the right key: a clear error', async () => {
+test('activation without the Connected plan or the right key: a clear error', async () => {
 	const api = fakeApi({
 		[`PUT /forms/${TOKEN}/webhook/`]: () => ({
 			statusCode: 403,
@@ -129,7 +129,7 @@ test('activation without the « Connecté » plan or the right key: a clear erro
 		}),
 	});
 	const staticData = {};
-	await assert.rejects(methods.create.call(hookContext({ form: TOKEN, options: {} }, api, staticData, HOOK)), /Connecté/);
+	await assert.rejects(methods.create.call(hookContext({ form: TOKEN, options: {} }, api, staticData, HOOK)), /Connected plan/);
 	assert.deepEqual(staticData, {});
 
 	const v1 = fakeApi({ [`PUT /forms/${TOKEN}/webhook/`]: () => ({ statusCode: 200, body: { format: 'v1' } }) });

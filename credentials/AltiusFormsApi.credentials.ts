@@ -37,7 +37,7 @@ export class AltiusFormsApi implements ICredentialType {
 			required: true,
 			placeholder: 'afi_…',
 			description:
-				'Created in AltiusForms under API and integration → Integration keys. To register the trigger on a form, the key needs the « Manage the integration » scope.',
+				'Created in AltiusForms under API and integration → Integration keys. To register the trigger on a form, the key needs the "Manage the integration" scope.',
 		},
 	];
 
@@ -66,7 +66,7 @@ export class AltiusFormsApi implements ICredentialType {
 					key: 'can_read_answers',
 					value: false,
 					message:
-						'The key works, but this instance does not have the « Connecté » plan: answers, PDFs, files and the trigger are not available.',
+						'The key works, but this instance does not have the Connected plan: answers, PDFs, files and the trigger are not available.',
 				},
 			},
 		],

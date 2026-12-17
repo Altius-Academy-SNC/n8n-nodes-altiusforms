@@ -96,7 +96,7 @@ export const formDescription: INodeProperties[] = [
 				type: 'boolean',
 				default: true,
 				description:
-					'Whether to include the forms for signed-in people or chosen groups (only with a key created with « Internal forms too »)',
+					'Whether to include the forms for signed-in people or chosen groups (only with a key created with "Internal forms too")',
 			},
 			languageOption,
 		],

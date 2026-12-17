@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- README and messages in English only, as n8n asks for verified community nodes; the plan is named "Connected plan".
+
 ## 0.1.1
 
 - Published from GitHub Actions with npm provenance (required by n8n for verified community nodes). No change to the nodes.

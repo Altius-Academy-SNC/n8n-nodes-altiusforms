@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-altiusforms",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "AltiusForms nodes for n8n: start a workflow on each new answer, read forms and answers, get PDFs and files, create prefilled links.",
 	"license": "MIT",
 	"homepage": "https://altiusforms.com",
